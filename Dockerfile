@@ -5,9 +5,9 @@ WORKDIR /app
 RUN pip install uv
 
 COPY pyproject.toml uv.lock ./
-RUN uv sync --frozen --no-dev --no-install-pyproject
+RUN uv sync --frozen --no-dev --no-install-project
 
-COPY ..
+COPY . .
 
 ENV PATH="/app/.venv/bin:$PATH"
 
